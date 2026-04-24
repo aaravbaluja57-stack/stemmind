@@ -1,0 +1,176 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfilePublic = 
+ record {
+   displayName: text;
+   totalDiagramsCreated: nat;
+   totalProblemsSolved: nat;
+   totalStudyGuidesCreated: nat;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type Subject = 
+ variant {
+   biology;
+   chemistry;
+   math;
+   physics;
+ };
+type StudyMaterial = 
+ record {
+   createdAt: Timestamp;
+   flashcards: vec Flashcard;
+   id: nat;
+   ownerId: UserId;
+   sourceText: text;
+   studyGuideText: text;
+   subject: Subject;
+ };
+type SolverStep = 
+ record {
+   description: text;
+   explanation: text;
+   stepNumber: nat;
+ };
+type SolveResponse = 
+ record {
+   problemId: nat;
+   solutionText: text;
+   steps: vec SolverStep;
+ };
+type SolveRequest = 
+ record {
+   problemText: text;
+   subject: Subject;
+ };
+type Problem = 
+ record {
+   createdAt: Timestamp;
+   id: nat;
+   ownerId: UserId;
+   problemText: text;
+   solutionText: text;
+   steps: vec SolverStep;
+   subject: Subject;
+ };
+type GradeLevel = 
+ variant {
+   college;
+   elementary;
+   graduate;
+   highSchool;
+   middleSchool;
+ };
+type GenerateMaterialResponse = 
+ record {
+   flashcards: vec Flashcard;
+   materialId: nat;
+   studyGuideText: text;
+ };
+type GenerateMaterialRequest = 
+ record {
+   sourceText: text;
+   subject: Subject;
+ };
+type GenerateDiagramResponse = 
+ record {
+   diagramId: nat;
+   imageUrl: text;
+ };
+type GenerateDiagramRequest = 
+ record {
+   description: text;
+   gradeLevel: GradeLevel;
+   subject: Subject;
+ };
+type Flashcard = 
+ record {
+   definition: text;
+   term: text;
+ };
+type Diagram = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   gradeLevel: GradeLevel;
+   id: nat;
+   imageUrl: text;
+   ownerId: UserId;
+   subject: Subject;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteDiagram: (diagramId: nat) -> (bool);
+  deleteMaterial: (materialId: nat) -> (bool);
+  deleteProblem: (problemId: nat) -> (bool);
+  generateDiagram: (request: GenerateDiagramRequest) ->
+   (GenerateDiagramResponse);
+  generateStudyMaterial: (request: GenerateMaterialRequest) ->
+   (GenerateMaterialResponse);
+  getCallerUserProfile: () -> (opt UserProfilePublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getDiagram: (diagramId: nat) -> (opt Diagram) query;
+  getMaterial: (materialId: nat) -> (opt StudyMaterial) query;
+  getProblem: (problemId: nat) -> (opt Problem) query;
+  getUserDiagrams: () -> (vec Diagram) query;
+  getUserMaterials: () -> (vec StudyMaterial) query;
+  getUserProblems: () -> (vec Problem) query;
+  getUserProfile: (user: principal) -> (opt UserProfilePublic) query;
+  isCallerAdmin: () -> (bool) query;
+  saveCallerUserProfile: (displayName: text) -> ();
+  solveProblem: (request: SolveRequest) -> (SolveResponse);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  transformDiagram: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  transformMaterials: (input: TransformationInput) ->
+   (TransformationOutput) query;
+}

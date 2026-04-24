@@ -1,0 +1,25 @@
+{
+  "overview": "StemMind is a mobile-first AI study assistant for STEM students. It helps solve math, physics, chemistry, and biology problems step-by-step, generates diagrams and visual explanations, and turns notes into study guides and flashcards — all powered by AI and personalized to each student.",
+  "features": [
+    "AI-powered problem solver with step-by-step explanations",
+    "Photo and text input for STEM problems",
+    "Text-to-diagram generator for circuits, molecules, and graphs",
+    "Auto-generated study guides and flashcards from notes",
+    "Student profile with full history of problems, diagrams, and materials",
+    "Internet Identity login for secure, persistent study data",
+    "Bottom tab navigation optimized for mobile",
+    "Dark and light mode support"
+  ],
+  "category": "productivity",
+  "tags": [
+    "education",
+    "stem",
+    "ai",
+    "study-assistant",
+    "mobile-first",
+    "flashcards",
+    "diagrams",
+    "problem-solver"
+  ],
+  "last_updated": "2026-04-24T17:57:28.390Z"
+}

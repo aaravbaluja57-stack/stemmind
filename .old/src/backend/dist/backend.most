@@ -1,0 +1,93 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Diagram__571456957 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    gradeLevel : GradeLevel__275440731;
+    id : Nat;
+    imageUrl : Text;
+    ownerId : UserId__158757552;
+    subject : Subject__800708213
+  };
+type Flashcard__9355862 = {definition : Text; term : Text};
+type GradeLevel__275440731 =
+  {#college; #elementary; #graduate; #highSchool; #middleSchool};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Problem__333363329 =
+  {
+    createdAt : Timestamp__301639476;
+    id : Nat;
+    ownerId : UserId__158757552;
+    problemText : Text;
+    solutionText : Text;
+    steps : [SolverStep__89896766];
+    subject : Subject__800708213
+  };
+type SolverStep__89896766 =
+  {description : Text; explanation : Text; stepNumber : Nat};
+type StudyMaterial__847768103 =
+  {
+    createdAt : Timestamp__301639476;
+    flashcards : [Flashcard__9355862];
+    id : Nat;
+    ownerId : UserId__158757552;
+    sourceText : Text;
+    studyGuideText : Text;
+    subject : Subject__800708213
+  };
+type Subject__800708213 = {#biology; #chemistry; #math; #physics};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserProfile__446616884 =
+  {
+    var displayName : Text;
+    var totalDiagramsCreated : Nat;
+    var totalProblemsSolved : Nat;
+    var totalStudyGuidesCreated : Nat
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable diagrams :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Diagram__571456957]];
+      var elementIndex : Nat__490723111
+    };
+  stable materials :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StudyMaterial__847768103]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextDiagramId : {var value : Nat};
+  stable nextMaterialId : {var value : Nat};
+  stable nextProblemId : {var value : Nat};
+  stable problems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Problem__333363329]];
+      var elementIndex : Nat__490723111
+    };
+  stable profiles :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__446616884>;
+      var size : Nat__490723111
+    }
+};
